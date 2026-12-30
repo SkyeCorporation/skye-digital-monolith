@@ -1,42 +1,32 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import aiCore from "@/assets/ai-core.webp.asset.json";
-import infrastructure from "@/assets/infrastructure.webp.asset.json";
-import network from "@/assets/signal-network.webp.asset.json";
-import software from "@/assets/software.webp.asset.json";
-import voxel from "@/assets/voxel-world.webp.asset.json";
 import { Hero } from "@/components/skye/Hero";
 import { Icon } from "@/components/skye/icons";
 import { Level } from "@/components/skye/Level";
 import { ScrollFx } from "@/components/skye/ScrollFx";
 import { SiteFooter } from "@/components/skye/SiteFooter";
 import { SiteNav } from "@/components/skye/SiteNav";
+import { seo } from "@/lib/seo";
 import { channels, disciplines, principles } from "@/lib/content";
 
 const title = "Skye Corporation — Engineering the Next Digital Era";
 const description =
   "Skye Corporation explores software engineering, artificial intelligence and digital infrastructure to build intelligent systems for a connected future.";
 
-// No og:image here: the images are relative asset URLs, and hosting supplies the share preview.
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seo({ title, description, path: "/", image: "home" }),
   component: Index,
 });
 
 // Each discipline takes its own bay, its own light, and (for three of them) its own picture.
 const bays = [
-  { span: "lg:col-span-7 lg:min-h-112", tone: "text-primary", image: software.url },
-  { span: "lg:col-span-5 lg:min-h-112", tone: "text-signal", image: aiCore.url },
-  { span: "lg:col-span-12 lg:min-h-104", tone: "text-electric-blue", image: infrastructure.url },
+  { span: "lg:col-span-7 lg:min-h-112", tone: "text-primary", image: "/images/software.webp" },
+  { span: "lg:col-span-5 lg:min-h-112", tone: "text-signal", image: "/images/ai-core.webp" },
+  {
+    span: "lg:col-span-12 lg:min-h-104",
+    tone: "text-electric-blue",
+    image: "/images/infrastructure.webp",
+  },
   { span: "lg:col-span-5 lg:min-h-64", tone: "text-lavender", image: null },
   { span: "lg:col-span-7 lg:min-h-64", tone: "text-ember", image: null },
 ] as const;
@@ -112,7 +102,7 @@ function Index() {
             className="scan relative aspect-4/3 overflow-hidden border border-border sm:aspect-21/9"
           >
             <img
-              src={network.url}
+              src="/images/signal-network.webp"
               alt="Points of light linked across a city of dark monolithic blocks"
               loading="lazy"
               width={1400}
@@ -210,7 +200,7 @@ function Index() {
               className="scan relative aspect-3/2 overflow-hidden border border-border lg:col-span-7"
             >
               <img
-                src={voxel.url}
+                src="/images/voxel-world.webp"
                 alt="A block-built floating island with a dark tower lit in purple and cyan"
                 loading="lazy"
                 width={1400}

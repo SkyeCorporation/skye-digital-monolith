@@ -85,33 +85,46 @@
 :root {
   color-scheme: dark;
   --radius: 0.125rem;
-  --background: oklch(0.134 0.014 293.0);
-  --foreground: oklch(0.870 0.018 296.6);
+  --background: oklch(0.134 0.014 293);
+  --foreground: oklch(0.87 0.018 296.6);
   --card: oklch(0.179 0.018 289.5);
-  --card-foreground: oklch(0.870 0.018 296.6);
+  --card-foreground: oklch(0.87 0.018 296.6);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.648 0.188 296.0);
-  --primary-foreground: oklch(0.134 0.014 293.0);
+  --primary: oklch(0.648 0.188 296);
+  --primary-foreground: oklch(0.134 0.014 293);
   --secondary: oklch(0.218 0.027 290.5);
-  --secondary-foreground: oklch(0.870 0.018 296.6);
+  --secondary-foreground: oklch(0.87 0.018 296.6);
   --muted: oklch(0.218 0.027 290.5);
   --muted-foreground: oklch(0.671 0.032 293.8);
   --accent: oklch(0.218 0.027 290.5);
-  --accent-foreground: oklch(0.870 0.018 296.6);
+  --accent-foreground: oklch(0.87 0.018 296.6);
   --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.134 0.014 293.0);
-  --border: color-mix(in oklab, oklch(0.870 0.018 296.6) 14%, transparent);
-  --input: color-mix(in oklab, oklch(0.870 0.018 296.6) 20%, transparent);
-  --ring: oklch(0.648 0.188 296.0);
+  --destructive-foreground: oklch(0.134 0.014 293);
+  --border: color-mix(in oklab, oklch(0.87 0.018 296.6) 14%, transparent);
+  --input: color-mix(in oklab, oklch(0.87 0.018 296.6) 20%, transparent);
+  --ring: oklch(0.648 0.188 296);
   --violet: oklch(0.471 0.154 296.1);
-  --lavender: oklch(0.815 0.087 298.0);
-  --silver: oklch(0.870 0.018 296.6);
+  --lavender: oklch(0.815 0.087 298);
+  --silver: oklch(0.87 0.018 296.6);
   --electric-blue: oklch(0.66 0.16 266);
   --signal: oklch(0.83 0.12 196);
   --ember: oklch(0.8 0.13 72);
-  --gradient-brand: linear-gradient(100deg, oklch(0.815 0.087 298.0), oklch(0.648 0.188 296.0) 38%, oklch(0.66 0.16 266) 70%, oklch(0.83 0.12 196));
-  --slit: linear-gradient(to bottom, transparent, oklch(0.648 0.188 296.0) 20%, oklch(0.815 0.087 298.0) 50%, oklch(0.648 0.188 296.0) 80%, transparent);
+  --gradient-brand: linear-gradient(
+    100deg,
+    oklch(0.815 0.087 298),
+    oklch(0.648 0.188 296) 38%,
+    oklch(0.66 0.16 266) 70%,
+    oklch(0.83 0.12 196)
+  );
+  --slit: linear-gradient(
+    to bottom,
+    transparent,
+    oklch(0.648 0.188 296) 20%,
+    oklch(0.815 0.087 298) 50%,
+    oklch(0.648 0.188 296) 80%,
+    transparent
+  );
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -129,33 +142,46 @@
 
 .dark {
   --radius: 0.125rem;
-  --background: oklch(0.134 0.014 293.0);
-  --foreground: oklch(0.870 0.018 296.6);
+  --background: oklch(0.134 0.014 293);
+  --foreground: oklch(0.87 0.018 296.6);
   --card: oklch(0.179 0.018 289.5);
-  --card-foreground: oklch(0.870 0.018 296.6);
+  --card-foreground: oklch(0.87 0.018 296.6);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.648 0.188 296.0);
-  --primary-foreground: oklch(0.134 0.014 293.0);
+  --primary: oklch(0.648 0.188 296);
+  --primary-foreground: oklch(0.134 0.014 293);
   --secondary: oklch(0.218 0.027 290.5);
-  --secondary-foreground: oklch(0.870 0.018 296.6);
+  --secondary-foreground: oklch(0.87 0.018 296.6);
   --muted: oklch(0.218 0.027 290.5);
   --muted-foreground: oklch(0.671 0.032 293.8);
   --accent: oklch(0.218 0.027 290.5);
-  --accent-foreground: oklch(0.870 0.018 296.6);
+  --accent-foreground: oklch(0.87 0.018 296.6);
   --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.134 0.014 293.0);
-  --border: color-mix(in oklab, oklch(0.870 0.018 296.6) 14%, transparent);
-  --input: color-mix(in oklab, oklch(0.870 0.018 296.6) 20%, transparent);
-  --ring: oklch(0.648 0.188 296.0);
+  --destructive-foreground: oklch(0.134 0.014 293);
+  --border: color-mix(in oklab, oklch(0.87 0.018 296.6) 14%, transparent);
+  --input: color-mix(in oklab, oklch(0.87 0.018 296.6) 20%, transparent);
+  --ring: oklch(0.648 0.188 296);
   --violet: oklch(0.471 0.154 296.1);
-  --lavender: oklch(0.815 0.087 298.0);
-  --silver: oklch(0.870 0.018 296.6);
+  --lavender: oklch(0.815 0.087 298);
+  --silver: oklch(0.87 0.018 296.6);
   --electric-blue: oklch(0.66 0.16 266);
   --signal: oklch(0.83 0.12 196);
   --ember: oklch(0.8 0.13 72);
-  --gradient-brand: linear-gradient(100deg, oklch(0.815 0.087 298.0), oklch(0.648 0.188 296.0) 38%, oklch(0.66 0.16 266) 70%, oklch(0.83 0.12 196));
-  --slit: linear-gradient(to bottom, transparent, oklch(0.648 0.188 296.0) 20%, oklch(0.815 0.087 298.0) 50%, oklch(0.648 0.188 296.0) 80%, transparent);
+  --gradient-brand: linear-gradient(
+    100deg,
+    oklch(0.815 0.087 298),
+    oklch(0.648 0.188 296) 38%,
+    oklch(0.66 0.16 266) 70%,
+    oklch(0.83 0.12 196)
+  );
+  --slit: linear-gradient(
+    to bottom,
+    transparent,
+    oklch(0.648 0.188 296) 20%,
+    oklch(0.815 0.087 298) 50%,
+    oklch(0.648 0.188 296) 80%,
+    transparent
+  );
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -213,8 +239,16 @@
 /* A faint engineering grid, fading out toward the edges. */
 @utility grid-lines {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--electric-blue) 16%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--electric-blue) 16%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--electric-blue) 16%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--electric-blue) 16%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 4rem 4rem;
   mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
 }
@@ -335,7 +369,12 @@
     inset-inline: 0;
     top: 0;
     height: 30%;
-    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--signal) 16%, transparent), transparent);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--signal) 16%, transparent),
+      transparent
+    );
     animation: scan 5.5s linear infinite;
     pointer-events: none;
   }

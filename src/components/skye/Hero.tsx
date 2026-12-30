@@ -9,8 +9,6 @@ import {
   useState,
 } from "react";
 
-import monolith from "@/assets/monolith.jpg.asset.json";
-
 const MonolithScene = lazy(() => import("./MonolithScene"));
 
 /** If the 3D scene fails for any reason, the still image underneath simply stays. */
@@ -92,7 +90,7 @@ export function Hero() {
       <div className="sticky top-0 isolate flex h-svh flex-col justify-end overflow-hidden">
         {/* The still monolith: what loads first, and what stays where 3D can't run */}
         <img
-          src={monolith.url}
+          src="/images/monolith.jpg"
           alt=""
           fetchPriority="high"
           decoding="async"

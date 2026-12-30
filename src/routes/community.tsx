@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import network from "@/assets/signal-network.webp.asset.json";
-import voxel from "@/assets/voxel-world.webp.asset.json";
 import { Icon } from "@/components/skye/icons";
 import { Level } from "@/components/skye/Level";
 import { ScrollFx } from "@/components/skye/ScrollFx";
 import { SiteFooter } from "@/components/skye/SiteFooter";
 import { SiteNav } from "@/components/skye/SiteNav";
+import { seo } from "@/lib/seo";
 import minecraft from "@/data/minecraft.json";
 import { channels } from "@/lib/content";
 
@@ -15,16 +14,7 @@ const description =
   "Join the Skye Corporation community on its Minecraft server, WhatsApp group, Discord or Facebook group.";
 
 export const Route = createFileRoute("/community")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seo({ title, description, path: "/community/", image: "community" }),
   component: Community,
 });
 
@@ -40,7 +30,7 @@ function Community() {
       <main>
         <section className="relative isolate overflow-hidden border-b border-border">
           <img
-            src={network.url}
+            src="/images/signal-network.webp"
             alt=""
             fetchPriority="high"
             width={1400}
@@ -80,7 +70,7 @@ function Community() {
                   {c.key === "minecraft" ? (
                     <>
                       <img
-                        src={voxel.url}
+                        src="/images/voxel-world.webp"
                         alt=""
                         loading="lazy"
                         width={1400}
@@ -93,7 +83,10 @@ function Community() {
                     <span className="grid-lines absolute inset-0 -z-10" />
                   )}
                   <span className="bg-brand absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-700 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100" />
-                  <Icon name={c.key} className={`absolute right-6 top-6 size-14 lg:size-20 ${tone}`} />
+                  <Icon
+                    name={c.key}
+                    className={`absolute right-6 top-6 size-14 lg:size-20 ${tone}`}
+                  />
                   <p className={`plate ${tone}`}>0{i + 1}</p>
                   <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-none tracking-tight lg:text-5xl">
                     {c.name}

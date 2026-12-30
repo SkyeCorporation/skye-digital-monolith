@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import logo from "@/assets/skye-logo.png.asset.json";
 import { destinations } from "@/lib/content";
 
 import { Icon } from "./icons";
@@ -10,10 +9,10 @@ import { Icon } from "./icons";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <img
-      src={logo.url}
+      src="/images/logo.png"
       alt="Skye Corporation"
-      width={1254}
-      height={1254}
+      width={512}
+      height={512}
       className={`block object-contain invert ${className ?? "size-12"}`}
     />
   );
@@ -75,7 +74,12 @@ export function SiteNav() {
                     <span className={underline} />
                   </Link>
                 ) : (
-                  <a href={d.href} target="_blank" rel="noopener noreferrer" className={desktopItem}>
+                  <a
+                    href={d.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={desktopItem}
+                  >
                     {d.label}
                     <span className={underline} />
                   </a>

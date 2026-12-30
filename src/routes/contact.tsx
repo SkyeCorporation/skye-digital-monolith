@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import aiCore from "@/assets/ai-core.webp.asset.json";
 import { Icon, type IconName } from "@/components/skye/icons";
 import { Level } from "@/components/skye/Level";
 import { ScrollFx } from "@/components/skye/ScrollFx";
 import { SiteFooter } from "@/components/skye/SiteFooter";
 import { SiteNav } from "@/components/skye/SiteNav";
+import { seo } from "@/lib/seo";
 import { founder, links } from "@/lib/content";
 
 const title = "Contact — Skye Corporation";
@@ -13,16 +13,7 @@ const description =
   "Reach Skye Corporation: message founder Luxion on WhatsApp, visit the Facebook Page or join the WhatsApp group.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seo({ title, description, path: "/contact/", image: "contact" }),
   component: Contact,
 });
 
@@ -116,7 +107,7 @@ function Contact() {
             className="scan relative aspect-3/2 overflow-hidden border border-border lg:col-span-5 lg:aspect-auto lg:min-h-144"
           >
             <img
-              src={aiCore.url}
+              src="/images/ai-core.webp"
               alt="A faceted lattice of light suspended in a dark chamber"
               loading="lazy"
               width={1400}

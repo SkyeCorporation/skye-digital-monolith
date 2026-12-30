@@ -27,8 +27,8 @@ export function SiteFooter() {
               Skye Corporation
             </p>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-              A technology organization focused on software engineering, artificial intelligence
-              and digital infrastructure.
+              A technology organization focused on software engineering, artificial intelligence and
+              digital infrastructure.
             </p>
           </div>
         </div>

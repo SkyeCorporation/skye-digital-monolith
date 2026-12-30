@@ -64,7 +64,12 @@ export const channels: { key: ChannelKey; name: string; line: string; href: stri
     href: links.whatsappGroup,
   },
   { key: "discord", name: "Discord", line: "Text and voice channels.", href: null },
-  { key: "facebook", name: "Facebook Group", line: "Updates and discussion on Facebook.", href: null },
+  {
+    key: "facebook",
+    name: "Facebook Group",
+    line: "Updates and discussion on Facebook.",
+    href: null,
+  },
 ];
 
 export const principles: { name: string; line: string }[] = [
