@@ -8,7 +8,7 @@ export function Intro() {
       <div className="relative size-44">
         <span className="orbit absolute -inset-4 rounded-full" />
         <span className="orbit orbit-back absolute -inset-9 rounded-full opacity-60" />
-        <img src="/images/logo.png" alt="" width={720} height={720} className="size-full" />
+        <img src="/images/logo.svg" alt="" width={720} height={720} className="size-full" />
       </div>
     </div>
   );

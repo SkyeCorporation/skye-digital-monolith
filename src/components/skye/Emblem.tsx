@@ -9,7 +9,7 @@ export function Emblem() {
         className="orbit orbit-back absolute inset-0 rounded-full opacity-60"
       />
       <img
-        src="/images/logo.png"
+        src="/images/logo.svg"
         alt="Skye Corporation emblem"
         loading="lazy"
         width={720}

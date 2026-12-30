@@ -9,7 +9,7 @@ import { Icon } from "./icons";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <img
-      src="/images/logo.png"
+      src="/images/logo.svg"
       alt="Skye Corporation"
       width={720}
       height={720}
