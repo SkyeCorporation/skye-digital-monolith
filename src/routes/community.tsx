@@ -20,7 +20,7 @@ export const Route = createFileRoute("/community")({
 
 const tones = ["text-signal", "text-primary", "text-electric-blue", "text-lavender"] as const;
 const card =
-  "group relative isolate flex h-full min-h-64 flex-col justify-end overflow-hidden border border-border bg-card p-6 outline-hidden lg:p-9";
+  "spot group relative isolate flex h-full min-h-64 flex-col justify-end overflow-hidden border border-border bg-card p-6 outline-hidden lg:p-9";
 
 function Community() {
   return (

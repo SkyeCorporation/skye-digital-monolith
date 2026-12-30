@@ -25,6 +25,16 @@ export function ScrollFx() {
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
+    // Cards with .spot carry a light that follows the pointer.
+    const light = (e: PointerEvent) => {
+      const el = (e.target as Element).closest?.<HTMLElement>(".spot");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", light, { passive: true });
+
     const moving = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let frame = 0;
     const update = () => {
@@ -46,6 +56,7 @@ export function ScrollFx() {
     window.addEventListener("resize", request);
     return () => {
       io.disconnect();
+      window.removeEventListener("pointermove", light);
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);

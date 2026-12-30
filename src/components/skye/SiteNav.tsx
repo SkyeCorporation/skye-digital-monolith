@@ -5,15 +5,15 @@ import { destinations } from "@/lib/content";
 
 import { Icon } from "./icons";
 
-/** The original logo, its geometry untouched, shown in white so it reads on the dark ground. */
+/** The original logo in white, its geometry untouched. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <img
       src="/images/logo.png"
       alt="Skye Corporation"
-      width={512}
-      height={512}
-      className={`block object-contain invert ${className ?? "size-12"}`}
+      width={720}
+      height={720}
+      className={`block object-contain ${className ?? "size-12"}`}
     />
   );
 }

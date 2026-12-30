@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { Emblem } from "@/components/skye/Emblem";
 import { Hero } from "@/components/skye/Hero";
 import { Icon } from "@/components/skye/icons";
 import { Level } from "@/components/skye/Level";
@@ -126,7 +127,7 @@ function Index() {
                   data-reveal
                   data-parallax
                   style={{ "--d": `${(i % 2) * 120}ms` } as React.CSSProperties}
-                  className={`group relative isolate flex min-h-72 flex-col justify-end overflow-hidden border border-border bg-card p-6 lg:p-9 ${bay?.span ?? ""}`}
+                  className={`spot group relative isolate flex min-h-72 flex-col justify-end overflow-hidden border border-border bg-card p-6 lg:p-9 ${bay?.span ?? ""}`}
                 >
                   {bay?.image ? (
                     <>
@@ -246,35 +247,42 @@ function Index() {
           <span className="slit absolute inset-y-0 left-1/2 -z-10 w-px opacity-60" />
           <div className="mx-auto max-w-[1600px] px-5 py-28 sm:px-8 lg:px-12 lg:py-48">
             <Level n="06" title="Contact & community" />
-            <h2
-              data-reveal
-              className="mt-12 font-display text-[clamp(2.6rem,9.5vw,9rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] lg:mt-20"
-            >
-              Let's build
-              <br />
-              <span className="text-brand">what comes next.</span>
-            </h2>
-            <div data-reveal className="mt-12 flex flex-col gap-4 sm:flex-row lg:mt-16">
-              <Link
-                to="/community"
-                className="bg-brand group flex min-h-16 items-center justify-between gap-10 px-7 font-display text-lg font-bold uppercase tracking-wide text-primary-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-              >
-                Join Community
-                <Icon
-                  name="right"
-                  className="size-5 transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
-              <Link
-                to="/contact"
-                className="group flex min-h-16 items-center justify-between gap-10 border border-foreground/40 px-7 font-display text-lg font-bold uppercase tracking-wide text-foreground outline-hidden transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-              >
-                Contact Founder
-                <Icon
-                  name="right"
-                  className="size-5 transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
+            <div className="mt-12 grid gap-16 lg:mt-20 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8">
+                <h2
+                  data-reveal
+                  className="font-display text-[clamp(2.6rem,7vw,7rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] lg:mt-20"
+                >
+                  Let's build
+                  <br />
+                  <span className="text-brand">what comes next.</span>
+                </h2>
+                <div data-reveal className="mt-12 flex flex-col gap-4 sm:flex-row lg:mt-16">
+                  <Link
+                    to="/community"
+                    className="bg-brand group flex min-h-16 items-center justify-between gap-10 px-7 font-display text-lg font-bold uppercase tracking-wide text-primary-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                  >
+                    Join Community
+                    <Icon
+                      name="right"
+                      className="size-5 transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="group flex min-h-16 items-center justify-between gap-10 border border-foreground/40 px-7 font-display text-lg font-bold uppercase tracking-wide text-foreground outline-hidden transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                  >
+                    Contact Founder
+                    <Icon
+                      name="right"
+                      className="size-5 transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </Link>
+                </div>
+              </div>
+              <div className="lg:col-span-4">
+                <Emblem />
+              </div>
             </div>
           </div>
         </section>
