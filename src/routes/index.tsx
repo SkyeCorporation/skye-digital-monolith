@@ -1,15 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import aiCore from "@/assets/ai-core.webp.asset.json";
+import infrastructure from "@/assets/infrastructure.webp.asset.json";
+import network from "@/assets/signal-network.webp.asset.json";
+import software from "@/assets/software.webp.asset.json";
+import voxel from "@/assets/voxel-world.webp.asset.json";
 import { Hero } from "@/components/skye/Hero";
 import { Icon } from "@/components/skye/icons";
-import { LogoPlate, SiteNav } from "@/components/skye/SiteNav";
-import { destinations, disciplines, links, principles, projects } from "@/lib/content";
+import { Level } from "@/components/skye/Level";
+import { ScrollFx } from "@/components/skye/ScrollFx";
+import { SiteFooter } from "@/components/skye/SiteFooter";
+import { SiteNav } from "@/components/skye/SiteNav";
+import { channels, disciplines, principles } from "@/lib/content";
 
 const title = "Skye Corporation — Engineering the Next Digital Era";
 const description =
   "Skye Corporation explores software engineering, artificial intelligence and digital infrastructure to build intelligent systems for a connected future.";
 
-// No og:image here: the hero image is a relative asset URL, and hosting supplies the share preview.
+// No og:image here: the images are relative asset URLs, and hosting supplies the share preview.
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -24,34 +32,22 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-/** A floor plate: the level's number, a rule, and what is on it. */
-function Level({ n, title: label }: { n: string; title: string }) {
-  return (
-    <p className="plate flex items-center gap-4 text-muted-foreground">
-      <span className="text-primary">{n}</span>
-      <span className="h-px flex-1 bg-foreground/20" />
-      {label}
-    </p>
-  );
-}
-
-// Each discipline takes a different bay of the grid, so no two sit alike.
+// Each discipline takes its own bay, its own light, and (for three of them) its own picture.
 const bays = [
-  "lg:col-span-7 lg:min-h-80",
-  "lg:col-span-5 lg:min-h-80",
-  "lg:col-span-4 lg:min-h-64",
-  "lg:col-span-4 lg:min-h-64 lg:mt-12",
-  "lg:col-span-4 lg:min-h-64 lg:mt-24",
-  "lg:col-span-12 lg:min-h-48",
+  { span: "lg:col-span-7 lg:min-h-112", tone: "text-primary", image: software.url },
+  { span: "lg:col-span-5 lg:min-h-112", tone: "text-signal", image: aiCore.url },
+  { span: "lg:col-span-12 lg:min-h-104", tone: "text-electric-blue", image: infrastructure.url },
+  { span: "lg:col-span-5 lg:min-h-64", tone: "text-lavender", image: null },
+  { span: "lg:col-span-7 lg:min-h-64", tone: "text-ember", image: null },
 ] as const;
-const glyphPlacement = [
-  "right-6 top-6 size-28 lg:size-44",
-  "right-6 bottom-6 size-24 lg:size-32",
-  "right-6 top-6 size-20 lg:size-24",
-  "left-6 top-6 size-20 lg:size-24",
-  "right-6 top-6 size-20 lg:size-24",
-  "right-6 top-1/2 size-24 -translate-y-1/2 lg:right-16 lg:size-28",
+const tones = [
+  "border-primary",
+  "border-electric-blue",
+  "border-signal",
+  "border-lavender",
+  "border-ember",
 ] as const;
+const band = "Software — Intelligence — Infrastructure — Web — Automation — ";
 
 function Index() {
   return (
@@ -62,25 +58,45 @@ function Index() {
       >
         Skip to content
       </a>
+      <ScrollFx />
       <SiteNav />
 
       <main>
         <Hero />
 
+        {/* Two lines of type that slide against each other as the page moves */}
+        <div
+          data-parallax
+          aria-hidden="true"
+          className="overflow-hidden border-y border-border py-6 lg:py-10"
+        >
+          <p className="par-x whitespace-nowrap font-display text-[clamp(2.5rem,8vw,7rem)] font-bold uppercase leading-none tracking-[-0.04em] text-foreground/10">
+            {band.repeat(3)}
+          </p>
+          <p className="par-x-back text-brand mt-2 whitespace-nowrap font-display text-[clamp(2.5rem,8vw,7rem)] font-light uppercase leading-none tracking-[-0.04em] opacity-70">
+            {band.repeat(3)}
+          </p>
+        </div>
+
         {/* 02 — the corporation */}
         <section
           id="corporation"
-          className="mx-auto max-w-[1600px] scroll-mt-24 px-5 py-24 sm:px-8 lg:px-12 lg:py-40"
+          className="relative mx-auto max-w-[1600px] scroll-mt-24 px-5 py-24 sm:px-8 lg:px-12 lg:py-40"
         >
+          <div className="grid-lines pointer-events-none absolute inset-0 -z-10" />
           <Level n="02" title="Corporation" />
           <div className="mt-12 grid gap-10 lg:mt-20 lg:grid-cols-12">
-            <h2 className="reveal font-display text-[clamp(2.25rem,6.2vw,6rem)] uppercase leading-[0.95] tracking-[-0.035em] lg:col-span-9">
+            <h2
+              data-reveal
+              className="font-display text-[clamp(2.25rem,6.2vw,6rem)] uppercase leading-[0.95] tracking-[-0.035em] lg:col-span-9"
+            >
               <span className="block font-bold">Beyond digital.</span>
-              <span className="block font-light text-foreground/60">
-                Built through engineering.
-              </span>
+              <span className="text-brand block font-light">Built through engineering.</span>
             </h2>
-            <p className="reveal max-w-xl text-lg leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-8 lg:mt-10 lg:text-xl">
+            <p
+              data-reveal
+              className="max-w-xl text-lg leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-8 lg:mt-10 lg:text-xl"
+            >
               Skye Corporation explores the intersection of software engineering, artificial
               intelligence, and digital infrastructure to create meaningful technology-driven
               solutions.
@@ -88,182 +104,193 @@ function Index() {
           </div>
         </section>
 
+        {/* A window onto the network, opening as it arrives */}
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+          <div
+            data-reveal="mask"
+            data-parallax
+            className="scan relative aspect-4/3 overflow-hidden border border-border sm:aspect-21/9"
+          >
+            <img
+              src={network.url}
+              alt="Points of light linked across a city of dark monolithic blocks"
+              loading="lazy"
+              width={1400}
+              height={788}
+              className="par-y size-full object-cover"
+            />
+            <span className="absolute left-4 top-4 size-6 border-l border-t border-signal" />
+            <span className="absolute bottom-4 right-4 size-6 border-b border-r border-signal" />
+          </div>
+        </div>
+
         {/* 03 — the ecosystem */}
-        <section className="mx-auto max-w-[1600px] px-5 pb-24 sm:px-8 lg:px-12 lg:pb-40">
+        <section className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 lg:px-12 lg:py-40">
           <Level n="03" title="Technology ecosystem" />
-          <ul className="mt-12 grid gap-px lg:mt-20 lg:grid-cols-12 lg:gap-4">
-            {disciplines.map((d, i) => (
-              <li
-                key={d.key}
-                className={`reveal group relative flex min-h-52 flex-col justify-end overflow-hidden border border-border bg-card/40 p-6 transition-colors duration-500 hover:bg-card lg:p-8 ${bays[i] ?? ""}`}
-              >
-                <span className="slit absolute inset-y-0 left-0 w-px origin-top scale-y-0 transition-transform duration-700 ease-out group-hover:scale-y-100" />
-                <Icon
-                  name={d.key}
-                  className={`absolute text-foreground/25 transition-colors duration-500 group-hover:text-primary ${glyphPlacement[i] ?? ""}`}
-                />
-                <p className="plate text-muted-foreground">0{i + 1}</p>
-                <h3 className="mt-3 max-w-[14ch] font-display text-2xl font-bold uppercase leading-none tracking-tight sm:text-3xl lg:text-4xl">
-                  {d.name}
-                </h3>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground lg:text-base">
-                  {d.line}
-                </p>
-              </li>
-            ))}
+          <ul className="mt-12 grid gap-4 lg:mt-20 lg:grid-cols-12">
+            {disciplines.map((d, i) => {
+              const bay = bays[i];
+              return (
+                <li
+                  key={d.key}
+                  data-reveal
+                  data-parallax
+                  style={{ "--d": `${(i % 2) * 120}ms` } as React.CSSProperties}
+                  className={`group relative isolate flex min-h-72 flex-col justify-end overflow-hidden border border-border bg-card p-6 lg:p-9 ${bay?.span ?? ""}`}
+                >
+                  {bay?.image ? (
+                    <>
+                      <img
+                        src={bay.image}
+                        alt=""
+                        loading="lazy"
+                        width={1400}
+                        height={933}
+                        className="par-y absolute inset-0 -z-20 size-full object-cover opacity-70 transition-opacity duration-700 group-hover:opacity-100"
+                      />
+                      <span className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/70 to-transparent" />
+                    </>
+                  ) : (
+                    <span className="grid-lines absolute inset-0 -z-10" />
+                  )}
+                  <span className="bg-brand absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-700 ease-out group-hover:scale-x-100" />
+                  <Icon
+                    name={d.key}
+                    className={`absolute right-6 top-6 size-14 lg:size-20 ${bay?.tone ?? ""}`}
+                  />
+                  <p className={`plate ${bay?.tone ?? ""}`}>0{i + 1}</p>
+                  <h3 className="mt-3 max-w-[14ch] font-display text-3xl font-bold uppercase leading-none tracking-tight lg:text-5xl">
+                    {d.name}
+                  </h3>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-foreground/75 lg:text-base">
+                    {d.line}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
-        {/* 04 — selected projects */}
+        {/* 04 — engineering philosophy */}
         <section className="border-y border-border bg-card/50">
           <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 lg:px-12 lg:py-40">
-            <Level n="04" title="Selected projects" />
-            <ol className="mt-12 lg:mt-20">
-              {projects.map((p, i) => (
-                <li
-                  key={p.name}
-                  className="reveal group grid items-baseline gap-x-8 gap-y-3 border-t border-border py-8 last:border-b lg:grid-cols-12 lg:py-10"
-                >
-                  <span className="plate text-muted-foreground lg:col-span-1">P/0{i + 1}</span>
-                  <h3 className="font-display text-[clamp(1.9rem,5.2vw,4.75rem)] font-bold uppercase leading-none tracking-[-0.03em] transition-transform duration-500 ease-out group-hover:translate-x-3 lg:col-span-7">
-                    {p.name}
-                  </h3>
-                  <div className="lg:col-span-4">
-                    {p.detail ? (
-                      <p className="max-w-sm text-base leading-relaxed text-muted-foreground">
-                        {p.detail}
-                      </p>
-                    ) : (
-                      <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                        <span className="plate border border-foreground/25 px-3 py-1.5 text-foreground/80">
-                          Details pending
-                        </span>
-                        A description will be published here.
-                      </p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Level n="04" title="Engineering philosophy" />
+            <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-12">
+              <p className="max-w-xs text-lg leading-relaxed text-muted-foreground lg:sticky lg:top-32 lg:col-span-3 lg:self-start">
+                Five principles, each resting on the one before it.
+              </p>
+              <ol className="lg:col-span-9">
+                {principles.map((p, i) => (
+                  <li
+                    key={p.name}
+                    data-reveal="side"
+                    className={`relative border-l-2 py-5 pl-5 lg:py-7 lg:pl-8 ${tones[i] ?? ""}`}
+                    style={{ marginLeft: `calc(${i} * clamp(0.75rem, 4vw, 4.5rem))` }}
+                  >
+                    <h3 className="font-display text-[clamp(1.6rem,4.4vw,4rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
+                      {p.name}
+                    </h3>
+                    <p className="mt-2 max-w-md text-base text-muted-foreground lg:text-lg">
+                      {p.line}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
-        {/* 05 — engineering philosophy */}
+        {/* 05 — community */}
         <section className="mx-auto max-w-[1600px] px-5 py-24 sm:px-8 lg:px-12 lg:py-40">
-          <Level n="05" title="Engineering philosophy" />
-          <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-12">
-            <p className="max-w-xs text-lg leading-relaxed text-muted-foreground lg:sticky lg:top-32 lg:col-span-3 lg:self-start">
-              Five principles, each resting on the one before it.
-            </p>
-            <ol className="lg:col-span-9">
-              {principles.map((p, i) => (
-                <li
-                  key={p.name}
-                  className="reveal relative border-l border-primary/50 py-5 pl-5 lg:py-7 lg:pl-8"
-                  style={{ marginLeft: `calc(${i} * clamp(0.75rem, 4vw, 4.5rem))` }}
-                >
-                  <h3 className="font-display text-[clamp(1.6rem,4.4vw,4rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]">
-                    {p.name}
-                  </h3>
-                  <p className="mt-2 max-w-md text-base text-muted-foreground lg:text-lg">
-                    {p.line}
-                  </p>
-                </li>
-              ))}
-            </ol>
+          <Level n="05" title="Community" />
+          <div className="mt-12 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:items-center">
+            <div
+              data-reveal="mask"
+              data-parallax
+              className="scan relative aspect-3/2 overflow-hidden border border-border lg:col-span-7"
+            >
+              <img
+                src={voxel.url}
+                alt="A block-built floating island with a dark tower lit in purple and cyan"
+                loading="lazy"
+                width={1400}
+                height={933}
+                className="par-y size-full object-cover"
+              />
+            </div>
+            <div className="lg:col-span-5">
+              <h2
+                data-reveal
+                className="font-display text-[clamp(2rem,4.6vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.035em]"
+              >
+                One community, <span className="text-brand">four places to meet.</span>
+              </h2>
+              <ul data-reveal className="mt-8 border-t border-border">
+                {channels.map((c) => (
+                  <li
+                    key={c.key}
+                    className="flex min-h-14 items-center gap-4 border-b border-border font-display text-lg font-medium uppercase tracking-wide"
+                  >
+                    <Icon name={c.key} className="size-5 text-signal" />
+                    {c.name}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to="/community"
+                className="bg-brand group mt-8 flex min-h-16 items-center justify-between gap-10 px-7 font-display text-lg font-bold uppercase tracking-wide text-primary-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:inline-flex"
+              >
+                Open Community
+                <Icon
+                  name="right"
+                  className="size-5 transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* 06 — what comes next */}
         <section className="relative isolate overflow-hidden border-t border-border">
+          <div className="grid-lines absolute inset-0 -z-10" />
           <span className="slit absolute inset-y-0 left-1/2 -z-10 w-px opacity-60" />
           <div className="mx-auto max-w-[1600px] px-5 py-28 sm:px-8 lg:px-12 lg:py-48">
             <Level n="06" title="Contact & community" />
-            <h2 className="reveal mt-12 font-display text-[clamp(2.6rem,9.5vw,9rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] lg:mt-20">
+            <h2
+              data-reveal
+              className="mt-12 font-display text-[clamp(2.6rem,9.5vw,9rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] lg:mt-20"
+            >
               Let's build
               <br />
-              what comes next.
+              <span className="text-brand">what comes next.</span>
             </h2>
-            <div className="mt-12 flex flex-col gap-4 sm:flex-row lg:mt-16">
-              <a
-                href={links.community}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-h-16 items-center justify-between gap-10 bg-primary px-7 font-display text-lg font-bold uppercase tracking-wide text-primary-foreground outline-hidden transition-colors duration-300 hover:bg-lavender focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            <div data-reveal className="mt-12 flex flex-col gap-4 sm:flex-row lg:mt-16">
+              <Link
+                to="/community"
+                className="bg-brand group flex min-h-16 items-center justify-between gap-10 px-7 font-display text-lg font-bold uppercase tracking-wide text-primary-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 Join Community
                 <Icon
-                  name="out"
-                  className="size-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  name="right"
+                  className="size-5 transition-transform duration-300 group-hover:translate-x-1"
                 />
-              </a>
-              <a
-                href={links.contact}
-                target="_blank"
-                rel="noopener noreferrer"
+              </Link>
+              <Link
+                to="/contact"
                 className="group flex min-h-16 items-center justify-between gap-10 border border-foreground/40 px-7 font-display text-lg font-bold uppercase tracking-wide text-foreground outline-hidden transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 Contact Founder
                 <Icon
-                  name="out"
-                  className="size-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  name="right"
+                  className="size-5 transition-transform duration-300 group-hover:translate-x-1"
                 />
-              </a>
+              </Link>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">Luxion, Founder & Developer</p>
           </div>
         </section>
       </main>
 
-      {/* 07 — the foundation */}
-      <footer className="border-t border-border">
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-20">
-          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 lg:col-span-7">
-            <Link
-              to="/"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              aria-label="Skye Corporation, back to top"
-              className="rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-            >
-              <LogoPlate className="size-20 lg:size-24" />
-            </Link>
-            <div className="min-w-0">
-              <p className="font-display text-2xl font-bold uppercase tracking-tight">
-                Skye Corporation
-              </p>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                A technology organization focused on software engineering, artificial intelligence
-                and digital infrastructure.
-              </p>
-            </div>
-          </div>
-          <nav aria-label="Footer" className="lg:col-span-5">
-            <ul className="grid grid-cols-2 gap-x-8">
-              {destinations.map((d) => (
-                <li key={d.key}>
-                  <a
-                    href={links[d.key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="plate group flex min-h-12 items-center gap-3 border-b border-border text-foreground/80 outline-hidden transition-colors hover:text-primary focus-visible:text-primary"
-                  >
-                    {d.label}
-                    <Icon
-                      name={d.key}
-                      className="ml-auto size-4 text-muted-foreground transition-colors group-hover:text-primary"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        <div className="border-t border-border">
-          <p className="mx-auto max-w-[1600px] px-5 py-6 text-sm text-muted-foreground sm:px-8 lg:px-12">
-            © 2026 Skye Corporation. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,21 +1,23 @@
-// Everything the screen says, in one place. Nothing here is invented: where a fact is not known, it is marked pending.
+// Everything the screen says, in one place. Nothing here is invented: where a link is not known yet, it is null.
 export const links = {
   api: "https://api.skyecorporation.my.id",
   docs: "https://api.skyecorporation.my.id/docs",
-  community: "https://chat.whatsapp.com/L70PXRjjv7rJOhUWlkqo8O",
-  contact: "https://wa.me/6285243751428",
+  whatsappGroup: "https://chat.whatsapp.com/L70PXRjjv7rJOhUWlkqo8O",
+  founderWhatsapp: "https://wa.me/6285243751428",
+  facebookPage: "https://www.facebook.com/profile.php?id=61597838883547",
 } as const;
 
-export type LinkKey = keyof typeof links;
+export const founder = { name: "Luxion", role: "Founder & Developer", phone: "+62 852-4375-1428" };
 
-export const destinations: { key: LinkKey; label: string; hint: string }[] = [
-  { key: "api", label: "API", hint: "Opens api.skyecorporation.my.id" },
-  { key: "docs", label: "Docs", hint: "Opens the documentation" },
-  { key: "community", label: "Community", hint: "Opens the WhatsApp community invitation" },
-  { key: "contact", label: "Contact", hint: "Opens a WhatsApp chat with the founder" },
-];
+/** The primary navigation: exactly four. API and Docs leave the site; Community and Contact are pages. */
+export const destinations = [
+  { key: "api", label: "API", href: links.api },
+  { key: "docs", label: "Docs", href: links.docs },
+  { key: "community", label: "Community", to: "/community" },
+  { key: "contact", label: "Contact", to: "/contact" },
+] as const;
 
-export type DisciplineKey = "software" | "ai" | "infra" | "web" | "automation" | "cloud";
+export type DisciplineKey = "software" | "ai" | "infra" | "web" | "automation";
 
 export const disciplines: { key: DisciplineKey; name: string; line: string }[] = [
   {
@@ -43,21 +45,26 @@ export const disciplines: { key: DisciplineKey; name: string; line: string }[] =
     name: "Automation & Integration",
     line: "Connecting systems so work moves between them on its own.",
   },
-  {
-    key: "cloud",
-    name: "Cloud Systems",
-    line: "Workloads arranged in tiers that scale with demand.",
-  },
 ];
 
-export const projects: { name: string; detail: string | null }[] = [
-  { name: "Lucia AI", detail: null },
-  { name: "SupanigaBot", detail: null },
-  { name: "Haniel AI", detail: null },
+export type ChannelKey = "minecraft" | "whatsapp" | "discord" | "facebook";
+
+/** Where the community meets. A null href means the address has not been published yet. */
+export const channels: { key: ChannelKey; name: string; line: string; href: string | null }[] = [
   {
-    name: "Skye Corporation Web Platform",
-    detail: "The corporation's own platform at skyecorporation.my.id.",
+    key: "minecraft",
+    name: "Minecraft Server",
+    line: "Build together in a shared block world.",
+    href: null,
   },
+  {
+    key: "whatsapp",
+    name: "WhatsApp Group",
+    line: "Day-to-day conversation and announcements.",
+    href: links.whatsappGroup,
+  },
+  { key: "discord", name: "Discord", line: "Text and voice channels.", href: null },
+  { key: "facebook", name: "Facebook Group", line: "Updates and discussion on Facebook.", href: null },
 ];
 
 export const principles: { name: string; line: string }[] = [

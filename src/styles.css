@@ -45,6 +45,8 @@
   --color-lavender: var(--lavender);
   --color-silver: var(--silver);
   --color-electric-blue: var(--electric-blue);
+  --color-signal: var(--signal);
+  --color-ember: var(--ember);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -105,7 +107,10 @@
   --violet: oklch(0.471 0.154 296.1);
   --lavender: oklch(0.815 0.087 298.0);
   --silver: oklch(0.870 0.018 296.6);
-  --electric-blue: oklch(0.606 0.128 272.8);
+  --electric-blue: oklch(0.66 0.16 266);
+  --signal: oklch(0.83 0.12 196);
+  --ember: oklch(0.8 0.13 72);
+  --gradient-brand: linear-gradient(100deg, oklch(0.815 0.087 298.0), oklch(0.648 0.188 296.0) 38%, oklch(0.66 0.16 266) 70%, oklch(0.83 0.12 196));
   --slit: linear-gradient(to bottom, transparent, oklch(0.648 0.188 296.0) 20%, oklch(0.815 0.087 298.0) 50%, oklch(0.648 0.188 296.0) 80%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -146,7 +151,10 @@
   --violet: oklch(0.471 0.154 296.1);
   --lavender: oklch(0.815 0.087 298.0);
   --silver: oklch(0.870 0.018 296.6);
-  --electric-blue: oklch(0.606 0.128 272.8);
+  --electric-blue: oklch(0.66 0.16 266);
+  --signal: oklch(0.83 0.12 196);
+  --ember: oklch(0.8 0.13 72);
+  --gradient-brand: linear-gradient(100deg, oklch(0.815 0.087 298.0), oklch(0.648 0.188 296.0) 38%, oklch(0.66 0.16 266) 70%, oklch(0.83 0.12 196));
   --slit: linear-gradient(to bottom, transparent, oklch(0.648 0.188 296.0) 20%, oklch(0.815 0.087 298.0) 50%, oklch(0.648 0.188 296.0) 80%, transparent);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -191,6 +199,26 @@
   background-image: var(--slit);
 }
 
+/* The brand's light: lavender through violet and blue to cyan. */
+@utility bg-brand {
+  background-image: var(--gradient-brand);
+}
+
+@utility text-brand {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+}
+
+/* A faint engineering grid, fading out toward the edges. */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--electric-blue) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--electric-blue) 16%, transparent) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
 /* Floor-plate label: small, wide-tracked caps. */
 @utility plate {
   font-family: var(--font-display);
@@ -222,6 +250,15 @@
   }
 }
 
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(440%);
+  }
+}
+
 @keyframes slit-travel {
   from {
     transform: translateY(-100%);
@@ -244,13 +281,63 @@
     animation: slit-travel 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
 
-  /* Sections rise into place as they enter the viewport, where the browser can tie animation to scroll. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+  /* Scroll choreography: only once the page's script has taken over (html.fx), so nothing hides without it. */
+  .fx [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 2.75rem, 0);
+    filter: blur(8px);
+    transition:
+      opacity 0.9s ease-out,
+      transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.9s ease-out,
+      clip-path 1.3s cubic-bezier(0.77, 0, 0.18, 1);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .fx [data-reveal="mask"] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .fx [data-reveal="side"] {
+    transform: translate3d(-3rem, 0, 0);
+  }
+
+  .fx [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Children of a [data-parallax] wrapper drift against the scroll. */
+  .par-y {
+    transform: translate3d(0, calc(var(--shift, 0) * 9%), 0) scale(1.22);
+  }
+
+  .par-x {
+    transform: translate3d(calc(var(--shift, 0) * -28%), 0, 0);
+  }
+
+  .par-x-back {
+    transform: translate3d(calc(var(--shift, 0) * 28% - 30%), 0, 0);
+  }
+
+  .hero-track {
+    height: 260svh;
+  }
+
+  .scan::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 30%;
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--signal) 16%, transparent), transparent);
+    animation: scan 5.5s linear infinite;
+    pointer-events: none;
   }
 }
 
