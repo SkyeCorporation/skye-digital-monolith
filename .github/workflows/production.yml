@@ -1,0 +1,25 @@
+# Keeps the production branch equal to the built site in SkyeWeb/ on main.
+name: Publish production
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["SkyeWeb/**"]
+permissions:
+  contents: write
+concurrency: production
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin production
+          tree=$(git rev-parse HEAD:SkyeWeb)
+          if [ "$tree" = "$(git rev-parse origin/production^{tree})" ]; then exit 0; fi
+          commit=$(git commit-tree "$tree" -p origin/production -m "Publish ${GITHUB_SHA::7}")
+          git push origin "$commit:refs/heads/production"
